@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFO Dashboard</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Chief Financial Officer Dashboard</h1>
+                <div class="header-info">
+                    <span class="last-updated">Last Updated: <span id="updateTime">--:--:--</span></span>
+                    <span class="dashboard-date" id="dashboardDate"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav">
+            <button class="nav-tab active" data-tab="overview">Overview</button>
+            <button class="nav-tab" data-tab="revenue">Revenue</button>
+            <button class="nav-tab" data-tab="expenses">Expenses</button>
+            <button class="nav-tab" data-tab="cash-flow">Cash Flow</button>
+            <button class="nav-tab" data-tab="reports">Reports</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Overview Tab -->
+            <section id="overview" class="tab-content active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-info">
+                            <h3>Total Revenue</h3>
+                            <p class="kpi-value">$2,450,000</p>
+                            <p class="kpi-change positive">↑ 12.5% YoY</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📊</div>
+                        <div class="kpi-info">
+                            <h3>Net Income</h3>
+                            <p class="kpi-value">$612,500</p>
+                            <p class="kpi-change positive">↑ 8.3% YoY</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💳</div>
+                        <div class="kpi-info">
+                            <h3>Operating Expenses</h3>
+                            <p class="kpi-value">$1,837,500</p>
+                            <p class="kpi-change negative">↑ 5.2% YoY</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💵</div>
+                        <div class="kpi-info">
+                            <h3>Cash Position</h3>
+                            <p class="kpi-value">$890,000</p>
+                            <p class="kpi-change positive">↑ 15.7% QoQ</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📈</div>
+                        <div class="kpi-info">
+                            <h3>Profit Margin</h3>
+                            <p class="kpi-value">25.0%</p>
+                            <p class="kpi-change positive">↑ 2.1pp YoY</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">⏱️</div>
+                        <div class="kpi-info">
+                            <h3>Days Sales Outstanding</h3>
+                            <p class="kpi-value">45 days</p>
+                            <p class="kpi-change negative">↑ 3 days YoY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Revenue Trend (YTD)</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Expense Distribution</h3>
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Income vs Expenses</h3>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Cash Flow Monthly</h3>
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Tab -->
+            <section id="revenue" class="tab-content">
+                <div class="section-header">
+                    <h2>Revenue Analysis</h2>
+                    <div class="section-controls">
+                        <select id="revenueTimeframe">
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="revenue-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Revenue Stream</th>
+                                <th>Current Period</th>
+                                <th>Prior Period</th>
+                                <th>% Change</th>
+                                <th>YTD Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Product Sales</td>
+                                <td>$450,000</td>
+                                <td>$425,000</td>
+                                <td class="positive">+5.9%</td>
+                                <td>$1,650,000</td>
+                            </tr>
+                            <tr>
+                                <td>Service Revenue</td>
+                                <td>$320,000</td>
+                                <td>$310,000</td>
+                                <td class="positive">+3.2%</td>
+                                <td>$950,000</td>
+                            </tr>
+                            <tr>
+                                <td>Licensing & Fees</td>
+                                <td>$180,000</td>
+                                <td>$165,000</td>
+                                <td class="positive">+9.1%</td>
+                                <td>$540,000</td>
+                            </tr>
+                            <tr>
+                                <td>Other Income</td>
+                                <td>$25,000</td>
+                                <td>$28,000</td>
+                                <td class="negative">-10.7%</td>
+                                <td>$95,000</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td><strong>Total Revenue</strong></td>
+                                <td><strong>$975,000</strong></td>
+                                <td><strong>$928,000</strong></td>
+                                <td class="positive"><strong>+5.1%</strong></td>
+                                <td><strong>$3,235,000</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Expenses Tab -->
+            <section id="expenses" class="tab-content">
+                <div class="section-header">
+                    <h2>Expense Management</h2>
+                    <div class="section-controls">
+                        <select id="expenseTimeframe">
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="expense-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Expense Category</th>
+                                <th>Budget</th>
+                                <th>Actual</th>
+                                <th>% of Budget</th>
+                                <th>Variance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Salaries & Benefits</td>
+                                <td>$750,000</td>
+                                <td>$742,000</td>
+                                <td>98.9%</td>
+                                <td class="positive">+$8,000</td>
+                            </tr>
+                            <tr>
+                                <td>Technology & Infrastructure</td>
+                                <td>$200,000</td>
+                                <td>$215,000</td>
+                                <td>107.5%</td>
+                                <td class="negative">-$15,000</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing & Sales</td>
+                                <td>$300,000</td>
+                                <td>$285,000</td>
+                                <td>95.0%</td>
+                                <td class="positive">+$15,000</td>
+                            </tr>
+                            <tr>
+                                <td>Operations</td>
+                                <td>$150,000</td>
+                                <td>$158,000</td>
+                                <td>105.3%</td>
+                                <td class="negative">-$8,000</td>
+                            </tr>
+                            <tr>
+                                <td>R&D</td>
+                                <td>$100,000</td>
+                                <td>$98,500</td>
+                                <td>98.5%</td>
+                                <td class="positive">+$1,500</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td><strong>Total Expenses</strong></td>
+                                <td><strong>$1,500,000</strong></td>
+                                <td><strong>$1,498,500</strong></td>
+                                <td><strong>99.9%</strong></td>
+                                <td class="positive"><strong>+$1,500</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Cash Flow Tab -->
+            <section id="cash-flow" class="tab-content">
+                <div class="section-header">
+                    <h2>Cash Flow Analysis</h2>
+                </div>
+
+                <div class="cash-flow-cards">
+                    <div class="cash-card">
+                        <h4>Operating Activities</h4>
+                        <p class="cash-value positive">+$520,000</p>
+                        <p class="cash-detail">Cash generated from operations</p>
+                    </div>
+
+                    <div class="cash-card">
+                        <h4>Investing Activities</h4>
+                        <p class="cash-value negative">-$150,000</p>
+                        <p class="cash-detail">Capital expenditures</p>
+                    </div>
+
+                    <div class="cash-card">
+                        <h4>Financing Activities</h4>
+                        <p class="cash-value negative">-$75,000</p>
+                        <p class="cash-detail">Debt repayment</p>
+                    </div>
+
+                    <div class="cash-card highlight">
+                        <h4>Net Cash Flow</h4>
+                        <p class="cash-value positive">+$295,000</p>
+                        <p class="cash-detail">Month-over-month</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Cash Position Trend</h3>
+                    <canvas id="cashPositionChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <div class="section-header">
+                    <h2>Financial Reports</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">📄</div>
+                        <h4>Income Statement</h4>
+                        <p>YTD Financial Performance</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📋</div>
+                        <h4>Balance Sheet</h4>
+                        <p>Assets, Liabilities & Equity</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">💼</div>
+                        <h4>Cash Flow Statement</h4>
+                        <p>Operating & Investment Activities</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <h4>Budget vs Actual</h4>
+                        <p>Variance Analysis</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <h4>KPI Trends</h4>
+                        <p>Key Performance Indicators</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">🔍</div>
+                        <h4>Audit Trail</h4>
+                        <p>Transaction Verification</p>
+                        <button class="btn btn-primary">View Report</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>&copy; 2026 CFO Dashboard. All financial data is confidential.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
